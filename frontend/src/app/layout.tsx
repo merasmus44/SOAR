@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { themeKey } from "@/lib/theme";
 import "./globals.css";
+import "../styles/components.css";
+import "../styles/pages.css";
 
 export const metadata: Metadata = {
   title: "Soar — Make today count",

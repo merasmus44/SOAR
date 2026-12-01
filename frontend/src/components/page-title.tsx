@@ -8,10 +8,10 @@ export function PageTitle({
   description?: string;
 }) {
   return (
-    <section className="mb-8 rounded-[24px] bg-soft px-7 py-8 sm:px-10 sm:py-10">
-      <p className="text-xs font-bold uppercase tracking-[.15em] text-accent">{eyebrow}</p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-[-.07em] sm:text-4xl">{title}</h1>
-      {description ? <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{description}</p> : null}
+    <section className="page-title">
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 className="page-heading">{title}</h1>
+      {description ? <p className="page-description">{description}</p> : null}
     </section>
   );
 }

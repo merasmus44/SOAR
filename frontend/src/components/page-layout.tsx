@@ -14,9 +14,9 @@ export function PageLayout({
   hideDashboardLink = false,
 }: PageLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+    <div className="site-layout">
       {!hideHeader && <SiteHeader hideDashboardLink={hideDashboardLink} />}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-9 sm:px-9 sm:py-12">{children}</main>
+      <main className="site-main">{children}</main>
       <SiteFooter />
     </div>
   );

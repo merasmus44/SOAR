@@ -25,6 +25,12 @@ Open <http://localhost:3000>.
 
 Each route has a `page.tsx` file in `src/app/`. Shared layout and navigation components are in `src/components/`.
 
+## Edit the design
+
+- `src/app/globals.css` contains the light and dark palettes, base styles, and animations.
+- `src/styles/components.css` styles shared elements such as the header, footer, and theme switch.
+- `src/styles/pages.css` styles the home, login, dashboard, and feature pages.
+
 ## Google sign-in setup
 
 1. Copy `.env.example` to `.env.local`.
