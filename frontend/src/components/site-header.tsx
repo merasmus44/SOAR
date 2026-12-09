@@ -65,7 +65,7 @@ export async function SiteHeader({ hideDashboardLink = false }: { hideDashboardL
         </div>
         <nav aria-label="Main navigation" className="header-nav">
           {links.map(([label, href]) => (
-            <Link className="nav-link" href={href} key={href}>
+            <Link className="nav-link" href={href} key={href} prefetch={href === "/quests" ? false : undefined}>
               {label}
             </Link>
           ))}
