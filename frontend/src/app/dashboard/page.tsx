@@ -94,6 +94,7 @@ export default async function DashboardPage() {
               className="dashboard-card card-enter"
               href={section.href}
               key={section.href}
+              prefetch={section.href === "/quests" ? false : undefined}
               style={{ animationDelay: `${index * 70}ms` }}
             >
               <div className="dashboard-card-top">

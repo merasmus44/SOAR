@@ -304,6 +304,195 @@
   letter-spacing: -.04em;
 }
 
+.quest-status {
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  background: var(--soar-soft);
+  color: var(--soar-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.daily-quest button {
+  cursor: pointer;
+}
+
+.quest-submit {
+  gap: .75rem;
+}
+
+.quest-heading, .quest-meta, .quest-completed, .quest-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.quest-heading {
+  justify-content: space-between;
+}
+
+.daily-quest .quests-title + .quest-meta {
+  margin-top: .75rem;
+}
+
+.quest-meta {
+  color: var(--soar-muted);
+  font-size: .875rem;
+}
+
+.quest-xp, .quest-stats-link {
+  color: var(--soar-accent);
+  font-weight: 600;
+}
+
+.quest-stats-link {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.daily-quest .quests-title {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.quest-instructions {
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.quest-steps {
+  margin: .75rem 0 0;
+  padding-inline-start: 1.35rem;
+}
+
+.quest-steps li + li {
+  margin-top: .55rem;
+}
+
+.quest-steps li::marker {
+  color: var(--soar-accent);
+  font-weight: 600;
+}
+
+.quest-actions {
+  align-items: flex-end;
+}
+
+.quest-actions .quest-error {
+  flex-basis: 100%;
+}
+
+.quest-actions .quest-back {
+  margin-top: 1.25rem;
+}
+
+.quest-submit, .daily-quest .quest-link, .daily-quest .quest-back {
+  transition: background-color 150ms, transform 180ms;
+}
+
+.daily-quest .quest-link:hover:not(:disabled), .daily-quest .quest-back:hover {
+  transform: translateY(-2px);
+}
+
+.daily-quest .quest-submit:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.quest-spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: quest-spin 700ms linear infinite;
+}
+
+@keyframes quest-spin {
+  to { transform: rotate(360deg); }
+}
+
+.quest-completed {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: .75rem;
+  background: var(--soar-soft);
+  color: var(--soar-accent);
+  scroll-margin-top: 1rem;
+}
+
+.quest-check {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--soar-action);
+  color: var(--soar-action-ink);
+  font-weight: 700;
+}
+
+.quest-error {
+  margin-top: 1rem;
+}
+
+.quest-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+}
+
+.quest-history {
+  margin-top: 1.75rem;
+}
+
+.quest-history-list {
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quest-history-list li {
+  border-top: 1px solid var(--soar-border);
+}
+
+.quest-history-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .85rem .5rem;
+  border-radius: .375rem;
+  transition: background-color 150ms;
+}
+
+.quest-history-link:hover {
+  background: var(--soar-soft);
+}
+
+.quest-history-link time {
+  display: block;
+  color: var(--soar-muted);
+  font-size: .875rem;
+}
+
+.quest-history-link strong {
+  overflow-wrap: anywhere;
+}
+
+.quest-history-link .quest-xp {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-quest .quest-link:hover:not(:disabled), .daily-quest .quest-back:hover {
+    transform: none;
+  }
+}
+
 .quest-link {
   display: inline-flex;
   height: 2.5rem;
@@ -325,13 +514,6 @@
   color: var(--soar-accent);
 }
 
-.quest-id {
-  margin-top: .5rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--soar-accent);
-}
-
 .quest-back {
   display: inline-flex;
   height: 2.5rem;
@@ -349,12 +531,33 @@
   margin-bottom: 1rem;
 }
 
-.leaderboard-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.leaderboard-table th, .leaderboard-table td {
+  padding: .7rem .5rem;
   border-bottom: 1px solid var(--soar-border);
-  padding-bottom: 1rem;
+}
+
+.leaderboard-table th {
+  color: var(--soar-muted);
+  font-size: .875rem;
+}
+
+.leaderboard-table th:last-child, .leaderboard-table td:last-child {
+  text-align: right;
+}
+
+.leaderboard-table td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.leaderboard-table .badge {
+  display: inline-block;
+  margin-inline-start: .5rem;
 }
 
 .badge {
